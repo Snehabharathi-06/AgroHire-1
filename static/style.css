@@ -1,0 +1,51 @@
+body {
+    background: url("/static/images/background(1) .jpg") no-repeat center center fixed;
+    background-size: cover;
+    font-family: Arial, sans-serif;
+}
+
+/* AgroHire - Theme 1 (Green / White) */
+:root{
+  --primary:#059669;
+  --accent:#2563eb;
+  --bg:#f7fafc;
+  --surface:#ffffff;
+  --text:#0f172a;
+  --muted:#6b7280;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;background:var(--bg);color:var(--text);}
+.container{max-width:1100px;margin:0 auto;padding:18px;}
+.site-header{background:var(--surface);border-bottom:1px solid rgba(15,23,42,0.06);}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;}
+.brand a{color:var(--primary);text-decoration:none;font-weight:700;font-size:20px}
+.main-nav a{margin-left:12px;text-decoration:none;color:var(--text);font-weight:600}
+.main-nav .btn{margin-left:12px}
+.hero{display:flex;align-items:center;justify-content:space-between;padding:24px;border-radius:12px;background:linear-gradient(90deg, rgba(5,150,105,0.06), rgba(37,99,235,0.04));}
+.hero h2{margin:0 0 8px 0;font-size:24px}
+.hero p{margin:0 0 12px 0;color:var(--muted)}
+.hero-actions a{margin-right:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
+.card{background:var(--surface);border-radius:10px;padding:16px;box-shadow:0 6px 18px rgba(15,23,42,0.05)}
+.form-card label{display:block;margin:10px 0 6px 0;color:var(--muted)}
+.form-card input,.form-card textarea{width:100%;padding:8px;border-radius:8px;border:1px solid #e6e9ee}
+.form-actions{margin-top:12px}
+.btn{background:var(--primary);color:white;padding:8px 12px;border-radius:8px;border:none;cursor:pointer}
+.btn.secondary{background:var(--accent)}
+.btn.small{padding:6px 9px;font-size:13px}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.col{}
+.job-list{list-style:none;padding:0;margin:0}
+.job-card{padding:10px;border-bottom:1px dashed #eef2f7}
+.flashes{list-style:none;padding:0}
+.flash{background:#fffbeb;border-left:4px solid #f59e0b;padding:8px;border-radius:6px;margin-bottom:8px}
+.site-footer{padding:18px;text-align:center;color:var(--muted);font-size:14px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.header-inner{flex-direction:column;align-items:flex-start}.hero{flex-direction:column;align-items:flex-start}}
+/* Main container for background image pages */
+.main-container {
+    background: url("/static/images/background(1) .jpg") no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    padding: 20px;
+}
+
