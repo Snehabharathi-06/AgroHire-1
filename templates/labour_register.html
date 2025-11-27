@@ -1,24 +1,29 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h2>Labour — Register</h2>
 
-<p>Create your labour account using your phone number.</p>
+<h2 id="lr_title">Labour — Register</h2>
+
+<p id="lr_subtitle">Create your labour account using your phone number.</p>
 
 <form method="post">
-    <label>Name</label>
+
+    <label id="lr_name_label">Name</label>
     <input name="name" required>
 
-    <label>Phone Number</label>
+    <label id="lr_phone_label">Phone Number</label>
     <input name="phone" required>
 
-    <label>Password</label>
+    <label id="lr_password_label">Password</label>
     <input name="password" type="password" required>
 
-    <button type="submit">Register</button>
+    <button id="lr_register_btn" type="submit">Register</button>
+
 </form>
 
-<p>Already registered?  
-<a href="/labour/login">Login here</a>.</p>
+<p id="lr_have_account">
+    Already registered?
+    <a id="lr_login_link" href="/labour/login">Login here</a>.
+</p>
 
 {% endblock %}

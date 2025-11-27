@@ -1,71 +1,83 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h2>Notifications — {{ user.name }}</h2>
+
+<h2 id="nt_title">Notifications — {{ user.name }}</h2>
 
 
 <!-- LABOUR VIEW NOTIFICATIONS -->
-<h3>Labour Views</h3>
+<h3 id="nt_views_title">Labour Views</h3>
 
 {% if views %}
     <ul>
     {% for item in views %}
         <li>
-            <strong>Job:</strong> {{ item.job.title }} <br>
-            <strong>Viewed by:</strong> {{ item.labour.name }} ({{ item.labour.phone }}) <br>
-            Viewed at: {{ item.view.viewed_at }} <br>
 
-            <!-- Accept labour directly -->
+            <strong id="nt_job">Job:</strong> {{ item.job.title }} <br>
+
+            <strong id="nt_viewed_by">Viewed by:</strong>
+            {{ item.labour.name }} ({{ item.labour.phone }}) <br>
+
+            <span id="nt_viewed_at">Viewed at:</span> {{ item.view.viewed_at }} <br><br>
+
             <form method="post" action="/assign/{{ item.job.id }}/{{ item.labour.id }}" style="display:inline;">
-                <button type="submit">Accept Labour</button>
+                <button id="nt_accept_labour" type="submit">Accept Labour</button>
             </form>
+
         </li>
     {% endfor %}
     </ul>
 {% else %}
-    <p>No recent views.</p>
+    <p id="nt_no_views">No recent views.</p>
 {% endif %}
 
 
 
 <!-- CHANGE REQUESTS -->
-<h3>Change Requests</h3>
+<h3 id="nt_change_title">Change Requests</h3>
 
 {% if change_reqs %}
     <ul>
     {% for cr in change_reqs %}
         <li>
-            <strong>Job ID:</strong> {{ cr.job_id }} <br>
 
-            <strong>From Labour:</strong>
+            <strong id="nt_cr_jobid">Job ID:</strong> {{ cr.job_id }} <br>
+
+            <strong id="nt_cr_from">From Labour:</strong>
             {{ cr.labour_name }} ({{ cr.labour_phone }})<br>
 
             {% if cr.requested_days %}
-                Requested Days: {{ cr.requested_days }} <br>
+                <span id="nt_cr_req_days">Requested Days:</span>
+                {{ cr.requested_days }} <br>
             {% endif %}
 
             {% if cr.requested_wage %}
-                Requested Wage: {{ cr.requested_wage }} <br>
+                <span id="nt_cr_req_wage">Requested Wage:</span>
+                {{ cr.requested_wage }} <br>
             {% endif %}
 
             {% if cr.requested_stay %}
-                Requested Stay: {{ cr.requested_stay }} <br>
+                <span id="nt_cr_req_stay">Requested Stay:</span>
+                {{ cr.requested_stay }} <br>
             {% endif %}
 
-            Message: {{ cr.message }} <br>
-            Status: <strong>{{ cr.status }}</strong><br><br>
+            <span id="nt_cr_message">Message:</span> {{ cr.message }} <br>
+
+            <span id="nt_cr_status">Status:</span>
+            <strong>{{ cr.status }}</strong><br><br>
 
             {% if cr.status == 'pending' %}
                 <form method="post" action="/change/{{ cr.id }}/decide" style="display:inline;">
-                    <button name="decision" value="accept">Accept</button>
-                    <button name="decision" value="reject">Reject</button>
+                    <button id="nt_cr_accept" name="decision" value="accept">Accept</button>
+                    <button id="nt_cr_reject" name="decision" value="reject">Reject</button>
                 </form>
             {% endif %}
+
         </li>
     {% endfor %}
     </ul>
 {% else %}
-    <p>No change requests yet.</p>
+    <p id="nt_no_change">No change requests yet.</p>
 {% endif %}
 
 {% endblock %}

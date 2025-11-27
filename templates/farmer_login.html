@@ -1,21 +1,26 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h2>Farmer — Login</h2>
 
-<p>Login using your phone number and password.</p>
+<h2 id="fl_title">Farmer — Login</h2>
+
+<p id="fl_subtitle">Login using your phone number and password.</p>
 
 <form method="post">
-    <label>Phone Number</label>
+
+    <label id="fl_phone_label">Phone Number</label>
     <input name="phone" required>
 
-    <label>Password</label>
+    <label id="fl_password_label">Password</label>
     <input name="password" type="password" required>
 
-    <button type="submit">Login</button>
+    <button id="fl_login_btn" type="submit">Login</button>
+
 </form>
 
-<p>Don't have an account?  
-<a href="/farmer/register">Register here</a>.</p>
+<p id="fl_no_account">
+    Don't have an account?
+    <a id="fl_register_link" href="/farmer/register">Register here</a>.
+</p>
 
 {% endblock %}

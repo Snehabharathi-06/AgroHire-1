@@ -1,21 +1,26 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h2>Labour — Login</h2>
 
-<p>Login with your phone number and password.</p>
+<h2 id="ll_title">Labour — Login</h2>
+
+<p id="ll_subtitle">Login with your phone number and password.</p>
 
 <form method="post">
-    <label>Phone Number</label>
+
+    <label id="ll_phone_label">Phone Number</label>
     <input name="phone" required>
 
-    <label>Password</label>
+    <label id="ll_password_label">Password</label>
     <input name="password" type="password" required>
 
-    <button type="submit">Login</button>
+    <button id="ll_login_btn" type="submit">Login</button>
+
 </form>
 
-<p>Don’t have an account?  
-<a href="/labour/register">Register here</a>.</p>
+<p id="ll_no_account">
+    Don’t have an account?
+    <a id="ll_register_link" href="/labour/register">Register here</a>.
+</p>
 
 {% endblock %}

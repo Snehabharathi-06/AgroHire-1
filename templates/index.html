@@ -1,18 +1,32 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h2>Welcome to AgroHire</h2>
 
-<p>
+<h2 id="index_title">Welcome to AgroHire</h2>
+
+<p id="index_description">
     This platform helps farmers and labourers connect easily.
     Farmers can post jobs, and labourers can view, request changes, negotiate, and confirm work.
 </p>
 
 <div style="margin-top:20px;">
-    <h3>Get Started</h3>
+
+    <h3 id="index_get_started">Get Started</h3>
+
     <ul>
-        <li><a href="/farmer/register">Farmer Register</a> | <a href="/farmer/login">Farmer Login</a></li>
-        <li><a href="/labour/register">Labour Register</a> | <a href="/labour/login">Labour Login</a></li>
+        <li>
+            <a id="index_farmer_register" href="/farmer/register">Farmer Register</a>
+            |
+            <a id="index_farmer_login" href="/farmer/login">Farmer Login</a>
+        </li>
+
+        <li>
+            <a id="index_labour_register" href="/labour/register">Labour Register</a>
+            |
+            <a id="index_labour_login" href="/labour/login">Labour Login</a>
+        </li>
     </ul>
+
 </div>
+
 {% endblock %}

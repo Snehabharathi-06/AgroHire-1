@@ -1,63 +1,68 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h2>Labour Dashboard — {{ user.name }}</h2>
+
+<h2 id="ld_title">Labour Dashboard — {{ user.name }}</h2>
 
 
 <!-- AVAILABLE JOBS -->
-<h3>Available Jobs</h3>
+<h3 id="ld_available_jobs">Available Jobs</h3>
 
 {% if jobs %}
     <ul>
     {% for job in jobs %}
         <li>
             <strong>{{ job.title }}</strong><br>
-            Work: {{ job.work_type }} |
-            Days: {{ job.days }} |
-            Wage: {{ job.wage }}<br>
-            Location: {{ job.location }}<br>
-            Contact: {{ job.contact }}<br>
 
-            <a href="/job/{{ job.id }}">View Job</a>
+            <span id="ld_work">Work:</span> {{ job.work_type }} |
+            <span id="ld_days">Days:</span> {{ job.days }} |
+            <span id="ld_wage">Wage:</span> {{ job.wage }}<br>
+
+            <span id="ld_location">Location:</span> {{ job.location }}<br>
+            <span id="ld_contact">Contact:</span> {{ job.contact }}<br><br>
+
+            <a id="ld_view_job" href="/job/{{ job.id }}">View Job</a>
         </li>
     {% endfor %}
     </ul>
 {% else %}
-    <p>No jobs available right now.</p>
+    <p id="ld_no_jobs">No jobs available right now.</p>
 {% endif %}
 
 
 
 <!-- ASSIGNMENTS -->
-<h3>Your Assignments</h3>
+<h3 id="ld_assignments_title">Your Assignments</h3>
 
 {% if assignments %}
     <ul>
     {% for a in assignments %}
         <li>
-            <strong>Job ID:</strong> {{ a.job_id }}<br>
 
-            <strong>Accepted by Farmer:</strong> 
+            <strong id="ld_job_id">Job ID:</strong> {{ a.job_id }}<br>
+
+            <strong id="ld_farmer_accept">Accepted by Farmer:</strong>
             {{ 'Yes' if a.accepted_by_farmer else 'No' }}<br>
 
-            <strong>Confirmed by You:</strong> 
-            {{ 'Yes' if a.confirmed_by_labour else 'No' }}<br>
+            <strong id="ld_labour_confirm">Confirmed by You:</strong>
+            {{ 'Yes' if a.confirmed_by_labour else 'No' }}<br><br>
 
             {% if a.accepted_by_farmer and not a.confirmed_by_labour %}
-                <!-- Button to confirm work -->
                 <form method="post" action="/assignment/{{ a.id }}/confirm">
-                    <button type="submit">Confirm Work</button>
+                    <button id="ld_confirm_btn" type="submit">Confirm Work</button>
                 </form>
             {% endif %}
 
             {% if a.accepted_by_farmer and a.confirmed_by_labour %}
-                <strong style="color:green;">Work Fully Confirmed ✔</strong>
+                <strong id="ld_work_confirmed" style="color:green;">
+                    Work Fully Confirmed ✔
+                </strong>
             {% endif %}
         </li>
     {% endfor %}
     </ul>
 {% else %}
-    <p>No assignments yet.</p>
+    <p id="ld_no_assignments">No assignments yet.</p>
 {% endif %}
 
 {% endblock %}

@@ -84,10 +84,22 @@ def farmer_register():
         phone = request.form["phone"]
         password = request.form["password"]
 
+        # ---- PHONE VALIDATION (Add this part) ----
+        if not phone.isdigit():
+            flash("Phone number must contain only digits.")
+            return redirect(url_for("farmer_register"))
+
+        if len(phone) != 10:
+            flash("Phone number must be exactly 10 digits.")
+            return redirect(url_for("farmer_register"))
+        # ------------------------------------------
+
+        # ---- ALREADY REGISTERED CHECK ----
         if User.query.filter_by(phone=phone).first():
             flash("Phone already registered")
             return redirect(url_for("farmer_register"))
 
+        # ---- SAVE USER ----
         hashed = generate_password_hash(password)
         user = User(name=name, phone=phone, password_hash=hashed, role="farmer")
 
@@ -98,6 +110,7 @@ def farmer_register():
         return redirect(url_for("farmer_login"))
 
     return render_template("farmer_register.html")
+
 
 # ---------- Farmer Login ----------
 @app.route("/farmer/login", methods=["GET", "POST"])

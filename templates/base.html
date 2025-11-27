@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <title>AgroHire</title>
@@ -7,6 +7,13 @@
 </head>
 
 <body>
+
+    <!-- LANGUAGE SWITCH BUTTON -->
+    <div style="text-align:right; padding:10px; background:#f5f5f5;">
+        <button onclick="setLanguage('en')" class="lang-btn">English</button>
+        <button onclick="setLanguage('kn')" class="lang-btn">ಕನ್ನಡ</button>
+    </div>
+
     <!-- HEADER -->
     <header style="background:#ffffff; padding:15px; border-bottom:2px solid #ddd;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -17,31 +24,32 @@
                      alt="AgroHire Logo"
                      style="height:55px; width:auto;">
                 
-                <h1 style="margin:0; font-size:28px; color:#0a5c0f; font-weight:700;">
+                <h1 id="titleAgroHire"
+                    style="margin:0; font-size:28px; color:#0a5c0f; font-weight:700;">
                     AgroHire
                 </h1>
             </div>
 
             <!-- NAVBAR -->
             <nav>
-                <a href="/">Home</a>
+                <a id="navHome" href="/">Home</a>
 
                 {% if user %}
 
                     {% if user.role == 'farmer' %}
-                        <a href="/farmer/dashboard">Dashboard</a>
-                        <a href="/farmer/post_job">Post Job</a>
-                        <a href="/farmer/notifications">Notifications</a>
+                        <a id="navFarmerDashboard" href="/farmer/dashboard">Dashboard</a>
+                        <a id="navPostJob" href="/farmer/post_job">Post Job</a>
+                        <a id="navNotifications" href="/farmer/notifications">Notifications</a>
 
                     {% elif user.role == 'labour' %}
-                        <a href="/labour/dashboard">Jobs</a>
+                        <a id="navJobs" href="/labour/dashboard">Jobs</a>
                     {% endif %}
 
-                    <a href="/logout" style="color:red;">Logout</a>
+                    <a id="navLogout" href="/logout" style="color:red;">Logout</a>
 
                 {% else %}
-                    <a href="/farmer/login">Farmer Login</a>
-                    <a href="/labour/login">Labour Login</a>
+                    <a id="navFarmerLogin" href="/farmer/login">Farmer Login</a>
+                    <a id="navLabourLogin" href="/labour/login">Labour Login</a>
                 {% endif %}
             </nav>
         </div>
@@ -63,7 +71,11 @@
     </main>
 
     <footer>
-        <p>© AgroHire | Simple local demo</p>
+        <p id="footerText">© AgroHire | Simple local demo</p>
     </footer>
+
+    <!-- MULTILANGUAGE SCRIPT -->
+    <script src="{{ url_for('static', filename='lang.js') }}"></script>
+
 </body>
 </html>
